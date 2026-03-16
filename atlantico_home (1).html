@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlântico — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e0d4;
+      font-family: 'DM Sans', sans-serif;
+      color: #3a3040;
+      min-height: 100vh;
+    }
+
+    .atl { max-width: 390px; margin: 0 auto; background: #f2ece3; min-height: 100vh; }
+
+    .atl-tabs {
+      display: flex;
+      gap: 5px;
+      padding: 10px 12px;
+      background: #e2d9cc;
+      border-bottom: 0.5px solid rgba(140,110,90,0.15);
+      flex-wrap: wrap;
+    }
+
+    .atl-tab {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      color: #9a8070;
+      background: transparent;
+      border: 0.5px solid rgba(140,110,90,0.2);
+      border-radius: 4px;
+      padding: 5px 9px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .atl-tab.active {
+      color: #6a5a8a;
+      border-color: rgba(120,100,160,0.35);
+      background: #ede8f0;
+    }
+
+    .scr { display: none; }
+    .scr.active { display: block; }
+
+    .s-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #b8a898;
+      margin-bottom: 10px;
+    }
+
+    .divider { height: 0.5px; background: rgba(140,110,90,0.1); margin: 0 20px; }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #f0eaf8;
+      background: #6a5a8a;
+      border: none;
+      border-radius: 6px;
+      padding: 13px;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.02em;
+      width: 100%;
+    }
+
+    .btn-ghost {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #a89080;
+      background: transparent;
+      border: 0.5px solid rgba(140,110,90,0.2);
+      border-radius: 6px;
+      padding: 13px;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.02em;
+      width: 100%;
+    }
+
+    .btn-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: #c0a888;
+      background: transparent;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 0.5px solid rgba(140,110,90,0.1);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 0.25em;
+      color: #7a6a9a;
+      font-weight: 300;
+    }
+
+    .avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #e4daf0;
+      border: 0.5px solid rgba(120,100,160,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #7a6a9a; font-weight: 500;
+    }
+
+    .hero {
+      background: #ede6da;
+      padding: 40px 24px 32px;
+      border-bottom: 0.5px solid rgba(140,110,90,0.1);
+    }
+
+    .hero-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: #b0a090;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.1;
+      color: #3a3040;
+      margin-bottom: 10px;
+    }
+
+    .hero-headline em { font-style: italic; color: #7a6a9a; }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #a89080;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta { display: flex; gap: 10px; }
+    .hero-cta .btn-primary, .hero-cta .btn-ghost { padding: 12px; }
+
+    .game-thumbs { display: flex; gap: 10px; padding: 20px; overflow: hidden; }
+
+    .game-thumb {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 0.5px solid rgba(140,110,90,0.18);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .game-thumb svg { display: block; width: 100%; }
+
+    .thumb-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 8px 9px;
+      background: linear-gradient(to top, rgba(10,5,2,0.75) 0%, transparent 100%);
+    }
+
+    .thumb-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      color: #f0e8d8;
+      line-height: 1.2;
+    }
+
+    .thumb-provider {
+      font-size: 9px;
+      color: rgba(240,232,216,0.5);
+      letter-spacing: 0.05em;
+      margin-top: 1px;
+    }
+
+    .live-dot {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #8aaa6a;
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+
+    .delta {
+      margin: 16px 20px;
+      padding: 14px 16px;
+      background: #ede6da;
+      border: 0.5px solid rgba(140,110,90,0.14);
+      border-radius: 8px;
+      border-left: 2px solid #a898c8;
+    }
+
+    .delta-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #b8a0c0; margin-bottom: 10px; }
+    .delta-items { display: flex; gap: 20px; }
+    .delta-val { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #7a6a9a; line-height: 1; margin-bottom: 2px; }
+    .delta-desc { font-size: 11px; color: #b8a898; }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 20px;
+      margin-bottom: 16px;
+    }
+
+    .asset-card { background: #ede6da; border: 0.5px solid rgba(140,110,90,0.14); border-radius: 8px; padding: 14px; }
+    .asset-card.span2 { grid-column: 1 / -1; }
+    .asset-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #3a3040; line-height: 1; margin-bottom: 4px; }
+    .asset-sub { font-size: 11px; color: #b8a898; }
+
+    .consumable { display: flex; align-items: center; gap: 12px; }
+
+    .consumable-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #e4daf0;
+      border: 0.5px solid rgba(120,100,160,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .consumable-icon svg { width: 16px; height: 16px; }
+    .consumable-title { font-size: 13px; color: #5a4a7a; font-weight: 500; margin-bottom: 2px; }
+    .consumable-desc { font-size: 11px; color: #b8a898; }
+
+    .consumable-cta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: #7a6a9a;
+      background: transparent;
+      border: 0.5px solid rgba(120,100,160,0.25);
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .continue-card {
+      margin: 0 20px 16px;
+      background: #ede6da;
+      border: 0.5px solid rgba(140,110,90,0.14);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .continue-thumb {
+      width: 48px; height: 34px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 0.5px solid rgba(120,100,160,0.15);
+      flex-shrink: 0;
+    }
+
+    .continue-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: #5a4a7a; margin-bottom: 2px; }
+    .continue-meta { font-size: 11px; color: #b8a898; }
+    .continue-arrow { font-size: 16px; color: #c0b0a0; margin-left: auto; }
+
+    .notif-list { padding: 0 20px 24px; }
+
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid rgba(140,110,90,0.07);
+    }
+
+    .notif-dot { width: 5px; height: 5px; border-radius: 50%; background: #9a88c0; margin-top: 5px; flex-shrink: 0; }
+    .notif-dot.muted { background: #c8b8a8; }
+    .notif-text { font-size: 12px; color: #9a8878; line-height: 1.5; flex: 1; }
+    .notif-text strong { color: #5a4a7a; font-weight: 500; }
+    .notif-time { font-size: 10px; color: #c8b8a8; flex-shrink: 0; margin-top: 2px; }
+
+    .greeting-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+    .greeting { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: #5a4a7a; }
+    .streak { font-size: 11px; color: #6a8a5a; background: #e8f0e0; border: 0.5px solid rgba(100,140,80,0.25); border-radius: 4px; padding: 4px 8px; }
+
+    .balance-hero { padding: 8px 20px 20px; text-align: center; }
+    .balance-num { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 300; color: #3a3040; line-height: 1; letter-spacing: -0.01em; }
+    .balance-currency { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #a898c8; font-weight: 300; vertical-align: super; margin-right: 3px; }
+    .balance-bonus { font-size: 12px; color: #8a9a6a; margin-top: 4px; }
+
+    .quick-actions { display: flex; gap: 8px; padding: 0 20px 20px; }
+
+    .qa-btn {
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: #7a6a9a;
+      background: #ede6da;
+      border: 0.5px solid rgba(140,110,90,0.14);
+      border-radius: 6px;
+      padding: 10px 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .qa-btn.hl { color: #5a4a7a; border-color: rgba(120,100,160,0.25); background: #e8e0f0; }
+
+    .game-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid rgba(140,110,90,0.07); }
+    .game-rank { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: #c8b8a8; width: 16px; text-align: center; }
+    .game-icon { width: 54px; height: 38px; border-radius: 5px; overflow: hidden; border: 0.5px solid rgba(140,110,90,0.14); flex-shrink: 0; }
+    .game-icon svg { display: block; width: 100%; height: 100%; }
+    .game-name { flex: 1; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: #5a4a7a; }
+    .game-provider { font-size: 10px; color: #c8b8a8; }
+
+    .chat-scrap { margin: 16px 20px 24px; background: #ede6da; border: 0.5px solid rgba(140,110,90,0.14); border-radius: 8px; overflow: hidden; }
+    .chat-header { padding: 10px 14px; border-bottom: 0.5px solid rgba(140,110,90,0.1); display: flex; align-items: center; justify-content: space-between; }
+    .chat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #b8a898; }
+    .chat-live { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #7a9a6a; }
+    .chat-live-dot { width: 5px; height: 5px; border-radius: 50%; background: #8aaa6a; }
+    .chat-msgs { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-msg { display: flex; gap: 8px; }
+    .chat-name { font-size: 11px; font-weight: 500; color: #9a88b8; min-width: 52px; }
+    .chat-text { font-size: 12px; color: #a89880; line-height: 1.4; }
+    .chat-join { padding: 10px 14px; border-top: 0.5px solid rgba(140,110,90,0.1); font-size: 11px; color: #b8a898; }
+
+    .post-header { padding: 28px 20px 20px; text-align: center; border-bottom: 0.5px solid rgba(140,110,90,0.1); }
+    .post-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #b8a898; margin-bottom: 10px; }
+    .post-saldo { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 300; color: #3a3040; line-height: 1; }
+    .post-currency { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #a898c8; font-weight: 300; vertical-align: super; margin-right: 3px; }
+    .post-game { font-size: 12px; color: #b8a898; margin-top: 6px; }
+
+    .post-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: rgba(140,110,90,0.08); margin: 20px; border-radius: 8px; overflow: hidden; }
+    .stat-cell { background: #f2ece3; padding: 14px 10px; text-align: center; }
+    .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #5a4a7a; margin-bottom: 4px; }
+    .stat-lbl { font-size: 10px; color: #c8b8a8; letter-spacing: 0.06em; }
+
+    .post-actions { padding: 0 20px 32px; display: flex; flex-direction: column; gap: 8px; }
+    .sec { padding: 16px 20px 0; }
+  </style>
+</head>
+<body>
+
+  <div class="atl">
+    <div class="atl-tabs">
+      <button class="atl-tab active" onclick="sw('off', this)">Logged off</button>
+      <button class="atl-tab" onclick="sw('cold', this)">FTD</button>
+      <button class="atl-tab" onclick="sw('engaged', this)">Engajado</button>
+      <button class="atl-tab" onclick="sw('post', this)">Pós-sessão</button>
+    </div>
+
+    <!-- LOGGED OFF -->
+    <div class="scr active" id="s-off">
+      <div class="hero">
+        <div class="hero-wordmark">Atlântico</div>
+        <div class="hero-headline">O jogo como<br>ele deve <em>ser.</em></div>
+        <div class="hero-sub">Acesso exclusivo. Curado.<br>Para quem joga com intenção.</div>
+        <div class="hero-cta">
+          <div class="btn-primary">Criar conta</div>
+          <div class="btn-ghost">Entrar</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="s-label">Jogos em destaque</div>
+      </div>
+      <div class="game-thumbs">
+        <!-- BACARÁ VIP -->
+        <div class="game-thumb">
+          <svg viewBox="0 0 110 82" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bg1" cx="50%" cy="60%" r="70%"><stop offset="0%" stop-color="#2d6e3a"/><stop offset="100%" stop-color="#0e2a18"/></radialGradient>
+              <radialGradient id="felt" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#3a8048"/><stop offset="100%" stop-color="#1a4a28"/></radialGradient>
+            </defs>
+            <rect width="110" height="82" fill="url(#bg1)"/>
+            <ellipse cx="55" cy="60" rx="44" ry="18" fill="url(#felt)" opacity="0.9"/>
+            <ellipse cx="55" cy="60" rx="36" ry="13" fill="none" stroke="#4aaa5a" stroke-width="0.8" opacity="0.5"/>
+            <rect x="14" y="14" width="24" height="33" rx="3" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.7"/>
+            <text x="17.5" y="26" font-size="10" fill="#b02020" font-family="Georgia,serif" font-weight="bold">A</text>
+            <path d="M20 32 Q23 28 26 32 Q23 38 20 32Z" fill="#b02020"/>
+            <rect x="32" y="19" width="24" height="33" rx="3" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.7" transform="rotate(-7 44 35)"/>
+            <text x="35" y="32" font-size="10" fill="#1a1a8a" font-family="Georgia,serif" font-weight="bold">K</text>
+            <path d="M37 38 L40 34 L43 38 L40 44Z" fill="#1a1a8a" opacity="0.7"/>
+            <rect x="52" y="10" width="24" height="33" rx="3" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.7" transform="rotate(6 64 26)"/>
+            <text x="55" y="23" font-size="10" fill="#b02020" font-family="Georgia,serif" font-weight="bold">Q</text>
+            <circle cx="61" cy="32" r="5" fill="none" stroke="#b02020" stroke-width="1.2"/>
+            <circle cx="61" cy="32" r="2" fill="#b02020"/>
+            <circle cx="55" cy="66" r="5" fill="#c8a030" opacity="0.85"/>
+            <circle cx="55" cy="66" r="3" fill="#e8c040" opacity="0.9"/>
+            <circle cx="43" cy="68" r="3.5" fill="#c8a030" opacity="0.55"/>
+            <circle cx="67" cy="68" r="3.5" fill="#c8a030" opacity="0.55"/>
+          </svg>
+          <div class="live-dot"></div>
+          <div class="thumb-label">
+            <div class="thumb-name">Bacará VIP</div>
+            <div class="thumb-provider">Evolution Gaming</div>
+          </div>
+        </div>
+        <!-- FORTUNE TIGER -->
+        <div class="game-thumb">
+          <svg viewBox="0 0 110 82" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bg2" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#d44010"/><stop offset="50%" stop-color="#a02010"/><stop offset="100%" stop-color="#3a0808"/></radialGradient>
+              <radialGradient id="face" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#f0a030"/><stop offset="100%" stop-color="#c87020"/></radialGradient>
+            </defs>
+            <rect width="110" height="82" fill="url(#bg2)"/>
+            <circle cx="55" cy="36" r="26" fill="url(#face)"/>
+            <ellipse cx="43" cy="26" rx="8" ry="10" fill="#c87020" transform="rotate(-18 43 26)"/>
+            <ellipse cx="67" cy="26" rx="8" ry="10" fill="#c87020" transform="rotate(18 67 26)"/>
+            <ellipse cx="43" cy="26" rx="5" ry="7" fill="#e89028" transform="rotate(-18 43 26)"/>
+            <ellipse cx="67" cy="26" rx="5" ry="7" fill="#e89028" transform="rotate(18 67 26)"/>
+            <ellipse cx="48" cy="34" rx="5" ry="4" fill="#1a0800" opacity="0.85"/>
+            <ellipse cx="62" cy="34" rx="5" ry="4" fill="#1a0800" opacity="0.85"/>
+            <ellipse cx="48.5" cy="33" rx="2.5" ry="3" fill="#f8d040"/>
+            <ellipse cx="62.5" cy="33" rx="2.5" ry="3" fill="#f8d040"/>
+            <ellipse cx="49" cy="32.5" rx="1.2" ry="1.8" fill="#1a0800"/>
+            <ellipse cx="63" cy="32.5" rx="1.2" ry="1.8" fill="#1a0800"/>
+            <path d="M49 41 Q55 46 61 41" stroke="#1a0800" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="55" cy="43" rx="5" ry="3" fill="#f0a0a0" opacity="0.5"/>
+            <path d="M47 30 L41 27 M47 32 L41 31" stroke="#1a0800" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M63 30 L69 27 M63 32 L69 31" stroke="#1a0800" stroke-width="0.9" stroke-linecap="round"/>
+            <text x="55" y="75" font-size="7" fill="#f8d040" font-family="DM Sans,sans-serif" text-anchor="middle" letter-spacing="1.5" opacity="0.85">FORTUNE TIGER</text>
+          </svg>
+          <div class="live-dot"></div>
+          <div class="thumb-label">
+            <div class="thumb-name">Fortune Tiger</div>
+            <div class="thumb-provider">Pragmatic Play</div>
+          </div>
+        </div>
+        <!-- ROLETA -->
+        <div class="game-thumb">
+          <svg viewBox="0 0 110 82" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bg3" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#5a1a7a"/><stop offset="60%" stop-color="#2e0a48"/><stop offset="100%" stop-color="#0e0018"/></radialGradient>
+              <radialGradient id="wheel" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3a1858"/><stop offset="100%" stop-color="#1e0830"/></radialGradient>
+            </defs>
+            <rect width="110" height="82" fill="url(#bg3)"/>
+            <circle cx="55" cy="40" r="32" fill="url(#wheel)" stroke="#7a3aaa" stroke-width="1.5"/>
+            <circle cx="55" cy="40" r="28" fill="none" stroke="#5a2a88" stroke-width="0.5"/>
+            <path d="M55 12 L58 22 L55 24 L52 22Z" fill="#c02030"/>
+            <path d="M55 56 L58 66 L55 68 L52 66Z" fill="#2a2a2a"/>
+            <path d="M27 40 L37 37 L39 40 L37 43Z" fill="#c02030"/>
+            <path d="M71 40 L81 37 L83 40 L81 43Z" fill="#2a2a2a"/>
+            <path d="M33 19 L40 28 L38 31 L31 22Z" fill="#2a2a2a"/>
+            <path d="M70 50 L77 59 L75 62 L68 53Z" fill="#c02030"/>
+            <path d="M33 61 L40 52 L43 55 L36 64Z" fill="#c02030"/>
+            <path d="M70 30 L77 21 L80 24 L73 33Z" fill="#2a2a2a"/>
+            <path d="M42 14 L46 24 L43 26 L39 16Z" fill="#c02030"/>
+            <path d="M64 56 L68 66 L65 68 L61 58Z" fill="#2a2a2a"/>
+            <circle cx="55" cy="40" r="13" fill="#2a1040" stroke="#7a3aaa" stroke-width="1.2"/>
+            <circle cx="55" cy="40" r="9" fill="#1a0828" stroke="#5a2a88" stroke-width="0.6"/>
+            <circle cx="55" cy="40" r="5" fill="#c8a030"/>
+            <circle cx="55" cy="40" r="2.5" fill="#e8c040"/>
+            <circle cx="55" cy="40" r="1" fill="#fff8e0"/>
+            <ellipse cx="59" cy="28" rx="2.5" ry="1.5" fill="#ffffff" opacity="0.7" transform="rotate(-25 59 28)"/>
+          </svg>
+          <div class="live-dot"></div>
+          <div class="thumb-label">
+            <div class="thumb-name">Roleta Platinum</div>
+            <div class="thumb-provider">Evolution Gaming</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIO -->
+    <div class="scr" id="s-cold">
+      <div class="topbar">
+        <div class="logo">Atlântico</div>
+        <div class="avatar">RC</div>
+      </div>
+      <div class="delta">
+        <div class="delta-label">Desde sua última visita</div>
+        <div class="delta-items">
+          <div>
+            <div class="delta-val">+R$47</div>
+            <div class="delta-desc">bônus acumulado</div>
+          </div>
+          <div>
+            <div class="delta-val">2</div>
+            <div class="delta-desc">jogos novos</div>
+          </div>
+          <div>
+            <div class="delta-val">1</div>
+            <div class="delta-desc">presente esperando</div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card">
+          <div class="s-label">Saldo</div>
+          <div class="asset-val">R$840</div>
+          <div class="asset-sub">disponível</div>
+        </div>
+        <div class="asset-card">
+          <div class="s-label">Bônus</div>
+          <div class="asset-val">R$120</div>
+          <div class="asset-sub">3× rollover</div>
+        </div>
+        <div class="asset-card span2">
+          <div class="s-label">Presente do dia</div>
+          <div class="consumable">
+            <div class="consumable-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a9a" stroke-width="1.5">
+                <path d="M20 12v10H4V12M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="consumable-title">Giro grátis</div>
+              <div class="consumable-desc">Expira em 18h · Fortune Tiger</div>
+            </div>
+            <div class="consumable-cta">Resgatar</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec" style="margin-bottom:10px;">
+        <div class="s-label">Continue de onde parou</div>
+      </div>
+      <div class="continue-card">
+        <div class="continue-thumb">
+          <svg viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;">
+            <defs><radialGradient id="ctbg" cx="50%" cy="60%" r="70%"><stop offset="0%" stop-color="#2d6e3a"/><stop offset="100%" stop-color="#0e2a18"/></radialGradient></defs>
+            <rect width="48" height="34" fill="url(#ctbg)"/>
+            <ellipse cx="24" cy="27" rx="19" ry="7" fill="#3a8048" opacity="0.8"/>
+            <rect x="5" y="4" width="13" height="18" rx="2" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.5"/>
+            <text x="7" y="12" font-size="6" fill="#b02020" font-family="Georgia,serif" font-weight="bold">A</text>
+            <path d="M8 15 Q10 12 12 15 Q10 19 8 15Z" fill="#b02020"/>
+            <rect x="14" y="7" width="13" height="18" rx="2" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.5" transform="rotate(-6 20 16)"/>
+            <text x="16" y="15" font-size="6" fill="#1a1a8a" font-family="Georgia,serif" font-weight="bold">K</text>
+            <rect x="24" y="3" width="13" height="18" rx="2" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.5" transform="rotate(5 30 12)"/>
+            <text x="26" y="11" font-size="6" fill="#b02020" font-family="Georgia,serif" font-weight="bold">Q</text>
+            <circle cx="24" cy="29" r="2.5" fill="#c8a030" opacity="0.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="continue-name">Bacará VIP</div>
+          <div class="continue-meta">Evolution · 3 dias atrás</div>
+        </div>
+        <div class="continue-arrow">›</div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec" style="margin-bottom:6px;">
+        <div class="s-label">Novidades</div>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item">
+          <div class="notif-dot"></div>
+          <div class="notif-text"><strong>Torneio semanal</strong> começa em 6h — sua mesa preferida</div>
+          <div class="notif-time">agora</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot muted"></div>
+          <div class="notif-text">Novo slot: <strong>Gates of Olympus 1000</strong></div>
+          <div class="notif-time">2d</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot muted"></div>
+          <div class="notif-text"><strong>Cashback</strong> de R$47 disponível</div>
+          <div class="notif-time">3d</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGAJADO -->
+    <div class="scr" id="s-engaged">
+      <div class="topbar">
+        <div class="logo">Atlântico</div>
+        <div class="avatar">RC</div>
+      </div>
+      <div class="greeting-row">
+        <div class="greeting">Boa noite, Rafael.</div>
+        <div class="streak">7 dias seguidos</div>
+      </div>
+      <div class="balance-hero">
+        <div class="s-label" style="margin-bottom:6px;">Saldo total</div>
+        <div class="balance-num"><span class="balance-currency">R$</span>840</div>
+        <div class="balance-bonus">+ R$120 em bônus disponível</div>
+      </div>
+      <div class="quick-actions">
+        <div class="qa-btn hl">Bacará ao vivo</div>
+        <div class="qa-btn hl">Slots</div>
+        <div class="qa-btn">Depositar</div>
+        <div class="qa-btn">Sacar</div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec" style="margin-bottom:12px;">
+        <div class="s-label">Seus favoritos</div>
+      </div>
+      <div style="padding: 0 20px;">
+        <div class="game-row">
+          <div class="game-rank">1</div>
+          <div class="game-icon">
+            <svg viewBox="0 0 54 38" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="lb1" cx="50%" cy="60%" r="70%"><stop offset="0%" stop-color="#2d6e3a"/><stop offset="100%" stop-color="#0e2a18"/></radialGradient></defs>
+              <rect width="54" height="38" fill="url(#lb1)"/>
+              <ellipse cx="27" cy="30" rx="22" ry="8" fill="#3a8048" opacity="0.8"/>
+              <rect x="6" y="5" width="14" height="19" rx="2" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.5"/>
+              <text x="8.5" y="14" font-size="7" fill="#b02020" font-family="Georgia,serif" font-weight="bold">A</text>
+              <path d="M10 17 Q12 14 14 17 Q12 21 10 17Z" fill="#b02020"/>
+              <rect x="17" y="8" width="14" height="19" rx="2" fill="#faf6ee" stroke="#e8d8b8" stroke-width="0.5" transform="rotate(-6 24 17)"/>
+              <text x="19" y="17" font-size="7" fill="#1a1a8a" font-family="Georgia,serif" font-weight="bold">K</text>
+              <circle cx="27" cy="33" r="3" fill="#c8a030" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="game-name">Bacará VIP</div>
+          <div class="game-provider">Evolution</div>
+        </div>
+        <div class="game-row">
+          <div class="game-rank">2</div>
+          <div class="game-icon">
+            <svg viewBox="0 0 54 38" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="lb2" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#d44010"/><stop offset="100%" stop-color="#3a0808"/></radialGradient><radialGradient id="lface" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#f0a030"/><stop offset="100%" stop-color="#c87020"/></radialGradient></defs>
+              <rect width="54" height="38" fill="url(#lb2)"/>
+              <circle cx="27" cy="17" r="13" fill="url(#lface)"/>
+              <ellipse cx="21" cy="12" rx="4" ry="5" fill="#c87020" transform="rotate(-18 21 12)"/>
+              <ellipse cx="33" cy="12" rx="4" ry="5" fill="#c87020" transform="rotate(18 33 12)"/>
+              <ellipse cx="23" cy="16" rx="2.5" ry="2" fill="#1a0800" opacity="0.85"/>
+              <ellipse cx="31" cy="16" rx="2.5" ry="2" fill="#1a0800" opacity="0.85"/>
+              <ellipse cx="23.5" cy="15.5" rx="1.2" ry="1.5" fill="#f8d040"/>
+              <ellipse cx="31.5" cy="15.5" rx="1.2" ry="1.5" fill="#f8d040"/>
+              <path d="M23 20 Q27 23 31 20" stroke="#1a0800" stroke-width="1" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="game-name">Fortune Tiger</div>
+          <div class="game-provider">Pragmatic</div>
+        </div>
+        <div class="game-row">
+          <div class="game-rank">3</div>
+          <div class="game-icon">
+            <svg viewBox="0 0 54 38" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="lb3" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#5a1a7a"/><stop offset="100%" stop-color="#0e0018"/></radialGradient></defs>
+              <rect width="54" height="38" fill="url(#lb3)"/>
+              <circle cx="27" cy="18" r="14" fill="#2a1040" stroke="#7a3aaa" stroke-width="1"/>
+              <path d="M27 5 L29 11 L27 12 L25 11Z" fill="#c02030"/>
+              <path d="M27 24 L29 30 L27 31 L25 30Z" fill="#2a2a2a"/>
+              <path d="M14 18 L20 16 L21 18 L20 20Z" fill="#c02030"/>
+              <path d="M33 18 L39 16 L40 18 L39 20Z" fill="#2a2a2a"/>
+              <path d="M17 8 L22 14 L20 16 L15 10Z" fill="#2a2a2a"/>
+              <path d="M32 22 L37 28 L35 30 L30 24Z" fill="#c02030"/>
+              <circle cx="27" cy="18" r="5" fill="#1a0828" stroke="#5a2a88" stroke-width="0.6"/>
+              <circle cx="27" cy="18" r="2.5" fill="#c8a030"/>
+              <circle cx="27" cy="18" r="1" fill="#e8c040"/>
+              <ellipse cx="30" cy="11" rx="1.5" ry="1" fill="#ffffff" opacity="0.6" transform="rotate(-25 30 11)"/>
+            </svg>
+          </div>
+          <div class="game-name">Roleta Platinum</div>
+          <div class="game-provider">Evolution</div>
+        </div>
+      </div>
+      <div class="chat-scrap">
+        <div class="chat-header">
+          <div class="chat-label">Chat da mesa</div>
+          <div class="chat-live"><div class="chat-live-dot"></div> 43 online</div>
+        </div>
+        <div class="chat-msgs">
+          <div class="chat-msg"><div class="chat-name">Marcos</div><div class="chat-text">ganhou 3× seguidas no bacará</div></div>
+          <div class="chat-msg"><div class="chat-name">Fernanda</div><div class="chat-text">Fortune Tiger tá pagando hoje</div></div>
+          <div class="chat-msg"><div class="chat-name">J.Paulo</div><div class="chat-text">alguém na mesa do torneio?</div></div>
+        </div>
+        <div class="chat-join">Entrar no chat →</div>
+      </div>
+    </div>
+
+    <!-- PÓS-SESSÃO -->
+    <div class="scr" id="s-post">
+      <div class="topbar">
+        <div class="logo">Atlântico</div>
+        <div class="avatar">RC</div>
+      </div>
+      <div class="post-header">
+        <div class="post-eyebrow">Sessão encerrada</div>
+        <div class="post-saldo"><span class="post-currency">R$</span>580</div>
+        <div class="post-game">Bacará VIP · 47 min · Evolution Gaming</div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-cell"><div class="stat-val">23</div><div class="stat-lbl">rodadas</div></div>
+        <div class="stat-cell"><div class="stat-val">61%</div><div class="stat-lbl">aproveit.</div></div>
+        <div class="stat-cell"><div class="stat-val">R$50</div><div class="stat-lbl">maior ganho</div></div>
+      </div>
+      <div class="asset-grid" style="margin-top:0;">
+        <div class="asset-card">
+          <div class="s-label">Novo saldo</div>
+          <div class="asset-val">R$580</div>
+          <div class="asset-sub">atualizado</div>
+        </div>
+        <div class="asset-card">
+          <div class="s-label">Cashback</div>
+          <div class="asset-val">R$22</div>
+          <div class="asset-sub">disponível amanhã</div>
+        </div>
+      </div>
+      <div class="post-actions">
+        <div class="btn-primary">Jogar novamente</div>
+        <div class="btn-ghost">Voltar ao início</div>
+        <div class="btn-text">Sacar saldo →</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function sw(id, btn) {
+      document.querySelectorAll('.atl-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.scr').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('s-' + id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
